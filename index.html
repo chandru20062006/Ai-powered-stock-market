@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuralTrade Pro — AI Markets</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Chart.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<!-- Our CSS -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════ AUTH PAGE ═══════════════════ -->
+<div id="authPage">
+  <div class="auth-left">
+    <div class="al-logo">
+      <div class="al-icon">⬡</div>
+      <div class="al-txt">Neural<span>Trade</span> <span style="font-size:10px;color:var(--gold);font-family:'JetBrains Mono',monospace">PRO</span></div>
+    </div>
+    <div class="auth-hero" style="margin-top:32px;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:7px">
+        <span style="width:16px;height:1px;background:var(--accent);display:inline-block"></span>AI-POWERED MARKETS
+      </div>
+      <h1>Trade smarter with<br><em>Neural Intelligence</em></h1>
+      <p>Real-time AI predictions, auto-trading simulation, advanced screener, risk analysis, and Tamil/English support for NSE &amp; BSE markets.</p>
+      <div class="auth-feats" style="margin-top:20px;">
+        <div class="af-row"><div class="af-ico" style="background:rgba(0,212,255,.12)">📈</div><div><h4>AI Predictions + Screener</h4><p>LSTM models, dual-range filters, active chips</p></div></div>
+        <div class="af-row"><div class="af-ico" style="background:rgba(0,229,160,.12)">🤖</div><div><h4>Auto-Trading Simulation</h4><p>4 strategies, real-time bot log, P&amp;L tracking</p></div></div>
+        <div class="af-row"><div class="af-ico" style="background:rgba(124,58,237,.12)">🛡</div><div><h4>Risk Meter + Health Score</h4><p>Visual gauges, portfolio scoring, smart alerts</p></div></div>
+        <div class="af-row"><div class="af-ico" style="background:rgba(245,166,35,.12)">🌐</div><div><h4>Tamil + English Support</h4><p>பங்குச்சந்தை AI உதவியாளர்</p></div></div>
+      </div>
+    </div>
+    <div class="auth-tickers">
+      <div class="ati"><span class="ati-sym">NIFTY</span><span class="ati-val up" id="atNifty">24,386</span></div>
+      <div class="ati"><span class="ati-sym">SENSEX</span><span class="ati-val dn" id="atSensex">80,104</span></div>
+      <div class="ati"><span class="ati-sym">RELIANCE</span><span class="ati-val up" id="atRel">₹2,847</span></div>
+      <div class="ati"><span class="ati-sym">INFY</span><span class="ati-val dn" id="atInfy">₹1,842</span></div>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-card">
+      <!-- Language Toggle -->
+      <div class="lang-row">
+        <button class="lng-b active" id="lbEn" onclick="setLang('en')">🇬🇧 English</button>
+        <button class="lng-b" id="lbTa" onclick="setLang('ta')">🇮🇳 தமிழ்</button>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="auth-tabs">
+        <button class="a-tab active" id="lTabBtn" onclick="swAuthTab('l')">Sign In</button>
+        <button class="a-tab" id="sTabBtn" onclick="swAuthTab('s')">Create Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginF">
+        <div class="fh"><h2>Welcome back</h2><p>Sign in to your NeuralTrade account</p></div>
+        <div class="ferr" id="loginErr"><span>⚠</span><span id="loginErrMsg"></span></div>
+        <div class="fld">
+          <label>Email</label>
+          <div class="iw"><input type="email" id="loginEmail" placeholder="you@example.com"><span class="ii">✉</span></div>
+        </div>
+        <div class="fld">
+          <label>Password</label>
+          <div class="iw"><input type="password" id="loginPass" placeholder="Your password"><span class="ii">🔒</span><button class="ie" onclick="togEye('loginPass',this)">👁</button></div>
+        </div>
+        <div style="text-align:right;margin:-5px 0 12px">
+          <a href="#" style="font-size:10px;color:var(--accent);text-decoration:none;font-family:'JetBrains Mono',monospace" onclick="showToast('Reset link coming soon!','info');return false">Forgot password?</a>
+        </div>
+        <button class="sub-btn" id="loginBtn" onclick="doLogin()">
+          <div class="spin" id="loginSpin"></div><span id="loginBtnTxt">Sign In</span>
+        </button>
+        <div class="divd">OR</div>
+        <button class="demo-b" onclick="demoLogin()">🚀 Try Demo Account</button>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signupF" style="display:none">
+        <div class="fh"><h2>Create account</h2><p>Join thousands of traders</p></div>
+        <div class="ferr" id="signupErr"><span>⚠</span><span id="signupErrMsg"></span></div>
+        <div class="frow">
+          <div class="fld"><label>Full Name</label><div class="iw"><input type="text" id="signupName" placeholder="Arjun Sharma"><span class="ii">👤</span></div></div>
+          <div class="fld"><label>Phone</label><div class="iw"><input type="tel" id="signupPhone" placeholder="+91 98765…"><span class="ii">📱</span></div></div>
+        </div>
+        <div class="fld"><label>Email</label><div class="iw"><input type="email" id="signupEmail" placeholder="you@example.com"><span class="ii">✉</span></div></div>
+        <div class="fld">
+          <label>Password</label>
+          <div class="iw"><input type="password" id="signupPass" placeholder="Min 8 chars" oninput="checkPwStr(this.value)"><span class="ii">🔒</span><button class="ie" onclick="togEye('signupPass',this)">👁</button></div>
+          <div class="pw-str" id="pwStr">
+            <div class="pw-bars"><div class="pw-bar" id="pb1"></div><div class="pw-bar" id="pb2"></div><div class="pw-bar" id="pb3"></div><div class="pw-bar" id="pb4"></div></div>
+            <div class="pw-lbl" id="pwLbl">—</div>
+          </div>
+        </div>
+        <div class="fld"><label>Confirm Password</label><div class="iw"><input type="password" id="signupConf" placeholder="Repeat password"><span class="ii">🔒</span></div></div>
+        <div class="trms">
+          <div class="chkb" id="termsChk" onclick="this.classList.toggle('on')"></div>
+          <div class="trms-t">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></div>
+        </div>
+        <button class="sub-btn" id="signupBtn" onclick="doSignup()">
+          <div class="spin" id="signupSpin"></div><span id="signupBtnTxt">Create Account</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ APP PAGE ═══════════════════ -->
+<div id="appPage">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="t-logo">⬡ Neural<span>Trade</span> <span style="font-size:9px;color:var(--gold);font-family:'JetBrains Mono',monospace">PRO</span></div>
+    <div class="t-search">
+      <span style="color:var(--text3);font-size:11px">🔍</span>
+      <input type="text" id="topSrch" placeholder="Search stocks, sectors…" oninput="globalSearch(this.value)">
+    </div>
+    <div class="mpills">
+      <div class="mpill up-p">NIFTY <strong id="tNifty">24,386</strong> +0.62%</div>
+      <div class="mpill dn-p">SENSEX <strong>80,104</strong> −0.12%</div>
+      <div class="mpill up-p">BANKNIFTY <strong>52,341</strong> +0.88%</div>
+    </div>
+    <div class="t-right">
+      <div class="ldw"><div class="ld"></div>LIVE</div>
+      <div class="t-clock" id="appClock"></div>
+      <button class="notif-btn" onclick="togNotif()" id="notifBtn">🔔<span class="nb-count" id="nbCount">4</span></button>
+      <button class="notif-btn" style="font-size:12px" onclick="openFilter()" title="Stock Screener">⚙<span class="f-badge" id="filterBadge"></span></button>
+      <div class="t-user"><div class="t-av" id="topAvatar">D</div><span class="t-uname" id="topUname">Demo</span></div>
+      <button class="t-logout" onclick="doLogout()">⏻ Logout</button>
+    </div>
+  </div>
+
+  <!-- APP BODY -->
+  <div class="app-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <button class="sb-tog" id="sbTog" onclick="togSidebar()">‹</button>
+      <div class="sb-top">
+        <div class="sb-logo-icon">⬡</div>
+        <div class="sb-logo-txt">Neural<span>Trade</span></div>
+      </div>
+      <div style="flex:1;overflow-y:auto;overflow-x:hidden;">
+        <div class="sb-sec">
+          <div class="sb-sec-lbl">MARKETS</div>
+          <div class="sb-item active" onclick="goPage('dashboard',this)"><span class="sb-ico">📊</span><span class="sb-lbl">Dashboard</span></div>
+          <div class="sb-item" onclick="goPage('markets',this)"><span class="sb-ico">📈</span><span class="sb-lbl">Markets</span></div>
+          <div class="sb-item" onclick="goPage('allstocks',this)"><span class="sb-ico">📋</span><span class="sb-lbl">All Stocks</span></div>
+          <div class="sb-item" onclick="goPage('portfolio',this)"><span class="sb-ico">💼</span><span class="sb-lbl">Portfolio</span></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-sec-lbl">AI TOOLS</div>
+          <div class="sb-item" onclick="goPage('newsai',this)"><span class="sb-ico">📰</span><span class="sb-lbl">News AI</span></div>
+          <div class="sb-item" onclick="goPage('autotrading',this)"><span class="sb-ico">🤖</span><span class="sb-lbl">Auto Trading</span></div>
+          <div class="sb-item" onclick="goPage('simulation',this)"><span class="sb-ico">🧪</span><span class="sb-lbl">Simulation</span></div>
+          <div class="sb-item" onclick="goPage('patterns',this)"><span class="sb-ico">🕯</span><span class="sb-lbl">Patterns</span></div>
+          <div class="sb-item" onclick="goPage('alerts',this)"><span class="sb-ico">🔔</span><span class="sb-lbl">Smart Alerts</span><span class="sb-badge" id="alertBadge">3</span></div>
+          <div class="sb-item" onclick="goPage('health',this)"><span class="sb-ico">💪</span><span class="sb-lbl">Health Score</span></div>
+        </div>
+        <div class="sb-sec">
+          <div class="sb-sec-lbl">SYSTEM</div>
+          <div class="sb-item" onclick="goPage('admin',this)"><span class="sb-ico">🛡</span><span class="sb-lbl">Admin Panel</span></div>
+        </div>
+      </div>
+      <div class="sb-bottom">
+        <div class="sb-user">
+          <div class="sbu-av" id="sbAv">D</div>
+          <div class="sbu-info"><div class="sbu-name" id="sbName">Demo User</div><div class="sbu-plan">PRO PLAN</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN WRAP -->
+    <div class="main-wrap">
+
+      <!-- Active filter chips bar -->
+      <div class="af-bar" id="activeFiltersBar">
+        <span style="font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--text3);white-space:nowrap;letter-spacing:1px">FILTERS:</span>
+        <div id="afChips" style="display:flex;flex-wrap:wrap;gap:5px;flex:1"></div>
+        <button onclick="resetFilters();applyFilters()" style="font-size:9px;padding:2px 8px;border-radius:5px;border:none;cursor:pointer;background:rgba(255,77,109,.1);color:var(--red);border:1px solid rgba(255,77,109,.2)">Clear ×</button>
+      </div>
+
+      <div class="page-area" id="pageArea">
+
+        <!-- ════ DASHBOARD PAGE ════ -->
+        <div class="page active" id="page-dashboard">
+          <div class="news-ticker">
+            <span class="tkr-lbl">◈ LIVE</span>
+            <div class="tkr-scroll"><div class="tkr-inner">RELIANCE Q3 profit up 11% · HDFC Bank NIM eases · Infosys raises guidance · RBI holds 6.5% rate · Adani secures ₹4,200Cr · TCS wins UK deal · Bajaj Finance beats est. · Gold ₹78,400/10g · Crude $82.4/bbl · SEBI new F&amp;O rules · IRFC down 3.5% · Zomato orders surge 22% QoQ</div></div>
+          </div>
+          <div style="background:linear-gradient(120deg,rgba(0,212,255,.05),rgba(124,58,237,.06));border:1px solid var(--border2);border-radius:11px;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div style="width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:#fff;box-shadow:0 0 18px rgba(0,212,255,.25);flex-shrink:0" id="dashAvatar">D</div>
+            <div><h2 style="font-family:'Syne',sans-serif;font-size:17px;font-weight:800" id="dashWelcome">Welcome back!</h2><p style="font-size:11px;color:var(--text2);margin-top:2px" id="dashEmail">—</p></div>
+            <div style="margin-left:auto;text-align:right">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3)">PORTFOLIO VALUE</div>
+              <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--green)" id="dashPortfolioVal">₹0</div>
+              <div style="font-size:10px" id="dashPnl">P&amp;L: ₹0 (0%)</div>
+            </div>
+          </div>
+          <div class="g4">
+            <div class="s-card" onclick="goPage('allstocks',document.querySelector('[onclick*=allstocks]'))"><div class="sc-lbl">TOTAL STOCKS</div><div class="sc-val">20</div><div class="sc-sub">Available to trade</div></div>
+            <div class="s-card" onclick="goPage('portfolio',document.querySelector('[onclick*=portfolio]'))"><div class="sc-lbl">HOLDINGS</div><div class="sc-val" id="dsHoldings" style="color:var(--accent)">0</div><div class="sc-sub">In portfolio</div></div>
+            <div class="s-card"><div class="sc-lbl">TOP GAINER</div><div class="sc-val up" id="dsTopGainer">ADANIENT</div><div class="sc-sub up">+3.46% today</div></div>
+            <div class="s-card"><div class="sc-lbl">WALLET</div><div class="sc-val" id="dsBalance" style="color:var(--gold)">₹1,00,000</div><div class="sc-sub">Available funds</div></div>
+          </div>
+          <div class="panel">
+            <div class="p-head"><span class="p-title">📊 Market Overview</span><button onclick="goPage('allstocks',document.querySelector('[onclick*=allstocks]'))" style="font-size:10px;color:var(--accent);background:none;border:none;cursor:pointer">View All →</button></div>
+            <table class="dt"><thead><tr><th>SYMBOL</th><th>PRICE</th><th>CHG%</th><th>SIGNAL</th><th>RSI</th><th>ACTION</th></tr></thead><tbody id="dashOverviewBody"></tbody></table>
+          </div>
+          <div class="g2">
+            <!-- Risk Meter -->
+            <div class="panel">
+              <div class="p-head"><span class="p-title">🛡 AI Risk Meter</span></div>
+              <div class="gauge-box">
+                <svg class="gauge-svg" viewBox="0 0 180 100">
+                  <path d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="14" stroke-linecap="round"/>
+                  <path id="gaugePath" d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="var(--green)" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="110"/>
+                  <line id="gaugeNeedle" x1="90" y1="90" x2="90" y2="28" stroke="white" stroke-width="2.5" stroke-linecap="round" transform="rotate(0 90 90)"/>
+                  <circle cx="90" cy="90" r="5" fill="white"/>
+                </svg>
+                <div class="g-num" id="riskNum" style="color:var(--green)">35</div>
+                <div class="g-sub" id="riskLabel">LOW RISK — SAFE TO INVEST</div>
+                <div class="g-zones">
+                  <span class="gz" style="background:rgba(0,229,160,.12);color:var(--green)">0–30 Safe</span>
+                  <span class="gz" style="background:rgba(245,166,35,.1);color:var(--gold)">31–60 Moderate</span>
+                  <span class="gz" style="background:rgba(255,77,109,.12);color:var(--red)">61–100 Danger</span>
+                </div>
+              </div>
+            </div>
+            <!-- Market Mood -->
+            <div class="panel">
+              <div class="p-head"><span class="p-title">🌡 Market Mood Detector</span></div>
+              <div class="mood-wrap">
+                <div class="mood-emoji" id="dashMoodEmoji">😊</div>
+                <div class="mood-info">
+                  <h3 id="dashMoodName">BULLISH</h3>
+                  <p id="dashMoodDesc">Market sentiment is positive today</p>
+                  <div style="margin-top:8px">
+                    <div style="font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:3px">SENTIMENT BREAKDOWN</div>
+                    <div class="mood-seg"><div class="ms" id="dMsBull" style="background:var(--green);flex:6"></div><div class="ms" id="dMsNeu" style="background:var(--gold);flex:2"></div><div class="ms" id="dMsBear" style="background:var(--red);flex:2"></div></div>
+                    <div style="display:flex;gap:8px;margin-top:5px;font-size:9px;font-family:'JetBrains Mono',monospace">
+                      <span style="color:var(--green)">● <span id="dBullPct">60%</span></span>
+                      <span style="color:var(--gold)">● <span id="dNeuPct">20%</span></span>
+                      <span style="color:var(--red)">● <span id="dBearPct">20%</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Health Preview -->
+          <div class="panel">
+            <div class="p-head"><span class="p-title">💪 Portfolio Health Score</span><button onclick="goPage('health',document.querySelector('[onclick*=health]'))" style="font-size:10px;color:var(--accent);background:none;border:none;cursor:pointer">Details →</button></div>
+            <div style="display:flex;align-items:center;gap:20px;padding:14px;flex-wrap:wrap">
+              <div class="health-ring">
+                <svg width="130" height="130" viewBox="0 0 130 130"><circle class="track" cx="65" cy="65" r="52"/><circle class="prog" id="healthProgDash" cx="65" cy="65" r="52" stroke="var(--green)" stroke-dasharray="326.7" stroke-dashoffset="100"/></svg>
+                <div class="h-center"><div class="h-num" id="healthNumDash">68</div><div class="h-lbl">Score</div></div>
+              </div>
+              <div style="flex:1">
+                <div style="font-size:11px;color:var(--text2);margin-bottom:10px" id="healthSummary">Your portfolio health is <strong style="color:var(--green)">Good</strong>.</div>
+                <div style="display:flex;flex-direction:column;gap:5px" id="healthBarsDash"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ MARKETS PAGE ════ -->
+        <div class="page" id="page-markets" style="flex-direction:row;gap:11px;padding:0">
+          <div style="flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:10px">
+            <div class="news-ticker"><span class="tkr-lbl">◈ LIVE</span><div class="tkr-scroll"><div class="tkr-inner">RELIANCE Q3 profit up 11% · HDFC NIM eases · Infosys raises guidance · RBI holds 6.5% rate · Adani ₹4,200Cr contract · TCS UK deal</div></div></div>
+            <div style="background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:14px 17px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+              <div style="flex:1;min-width:150px">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800" id="mSym">RELIANCE</h2><span id="mSector" style="font-size:8px;font-family:'JetBrains Mono',monospace;padding:2px 7px;border-radius:3px;background:rgba(124,58,237,.15);color:var(--accent2);border:1px solid rgba(124,58,237,.25)">ENERGY</span></div>
+                <p style="font-size:10px;color:var(--text2);margin-top:2px" id="mName">Reliance Industries · NSE</p>
+              </div>
+              <div id="mSignalEl" style="padding:6px 12px;border-radius:7px;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;background:rgba(0,229,160,.12);color:var(--green);border:1px solid rgba(0,229,160,.3)">STRONG BUY</div>
+              <div style="text-align:right"><div style="font-family:'JetBrains Mono',monospace;font-size:27px;font-weight:500" id="mPrice">₹2,847.50</div><div id="mChg" class="up" style="font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:1px">▲ +₹42.30 (+1.51%)</div></div>
+              <button class="bm-go buyg" style="padding:9px 18px;border-radius:8px;font-size:12px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer" onclick="openBuyModal(curStock)">⬡ Buy / Sell</button>
+            </div>
+            <div class="chart-box">
+              <div class="chart-tb"><span class="ct">Price Chart</span>
+                <button class="tf-btn" onclick="setTF(this,'1D')">1D</button>
+                <button class="tf-btn active" onclick="setTF(this,'1W')">1W</button>
+                <button class="tf-btn" onclick="setTF(this,'1M')">1M</button>
+                <button class="tf-btn" onclick="setTF(this,'3M')">3M</button>
+                <button class="tf-btn" onclick="setTF(this,'1Y')">1Y</button>
+              </div>
+              <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
+            </div>
+            <div class="pred-bar">
+              <div><div class="pb-lbl">◈ AI PREDICTION · 7-DAY</div><div class="pb-val up" id="predTarget">₹2,940</div><div class="pb-conf">+3.25% potential upside</div></div>
+              <div class="pb-div"></div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <div class="pb-it"><div class="pik">CONFIDENCE</div><div class="piv" style="color:var(--green)" id="confPct">78%</div><div class="conf-bar"><div class="conf-fill" id="confBar" style="width:78%"></div></div></div>
+                <div class="pb-it"><div class="pik">SUPPORT</div><div class="piv up" id="supportLvl">₹2,780</div></div>
+                <div class="pb-it"><div class="pik">RESISTANCE</div><div class="piv dn" id="resistLvl">₹2,920</div></div>
+                <div class="pb-it"><div class="pik">TREND</div><div class="piv" style="color:var(--accent)" id="trendLbl">BULLISH</div></div>
+              </div>
+            </div>
+            <div class="g4">
+              <div class="s-card"><div class="sc-lbl">52W HIGH</div><div class="sc-val">₹3,024</div><div class="sc-sub">6% below</div></div>
+              <div class="s-card"><div class="sc-lbl">52W LOW</div><div class="sc-val">₹2,180</div><div class="sc-sub">30.6% above</div></div>
+              <div class="s-card"><div class="sc-lbl">MARKET CAP</div><div class="sc-val">₹19.3L Cr</div><div class="sc-sub">Large Cap</div></div>
+              <div class="s-card"><div class="sc-lbl">RSI (14)</div><div class="sc-val" id="rsiVal">58.3</div><div class="sc-sub">Neutral zone</div></div>
+            </div>
+            <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--text2);letter-spacing:1px">TOP MOVERS</div>
+            <div class="g3" id="miniChartsWrap"></div>
+            <!-- Screener Results -->
+            <div class="screener-wrap" id="screenerWrap">
+              <div class="panel">
+                <div class="p-head"><span class="p-title">🔍 Screener Results</span><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent)" id="screenerCount">—</span></div>
+                <table class="dt"><thead><tr>
+                  <th onclick="sortScreener('sym')">SYMBOL ↕</th><th onclick="sortScreener('price')">PRICE ↕</th><th onclick="sortScreener('chgPct')">CHG% ↕</th>
+                  <th onclick="sortScreener('rsi')">RSI ↕</th><th onclick="sortScreener('conf')">AI CONF ↕</th><th>SIGNAL</th><th>ACTION</th>
+                </tr></thead><tbody id="screenerBody"></tbody></table>
+              </div>
+            </div>
+          </div>
+          <!-- AI Chat Sidebar -->
+          <div style="width:280px;min-width:280px;background:rgba(8,11,18,.98);border-left:1px solid var(--border);display:flex;flex-direction:column">
+            <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px">
+              <div style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 0 12px rgba(0,212,255,.3);flex-shrink:0">⬡</div>
+              <div><div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700">NeuralAI</div><div style="font-size:9px;color:var(--text3)" id="aiLangSub">Market Intelligence</div></div>
+              <div style="margin-left:auto"><div class="ld"></div></div>
+            </div>
+            <div style="flex:1;overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:7px" id="chatMsgs"></div>
+            <div class="typing" id="typingInd">
+              <div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:10px">⬡</div>
+              <div style="display:flex;gap:3px"><span style="width:5px;height:5px;border-radius:50%;background:var(--accent);animation:tdot 1.2s infinite;display:block"></span><span style="width:5px;height:5px;border-radius:50%;background:var(--accent);animation:tdot 1.2s .2s infinite;display:block"></span><span style="width:5px;height:5px;border-radius:50%;background:var(--accent);animation:tdot 1.2s .4s infinite;display:block"></span></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;padding:0 9px 7px" id="qChips"></div>
+            <div style="border-top:1px solid var(--border);padding:9px;display:flex;gap:6px;align-items:flex-end">
+              <textarea id="chatInp" rows="1" placeholder="Ask about any stock…" onkeydown="handleChatKey(event)" style="flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:11px;font-family:'DM Sans',sans-serif;outline:none;resize:none;max-height:65px;transition:border-color .2s;line-height:1.4"></textarea>
+              <button onclick="sendChat()" id="sendBtn" style="width:30px;height:30px;border-radius:7px;border:none;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">➤</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ ALL STOCKS PAGE ════ -->
+        <div class="page" id="page-allstocks">
+          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+            <div style="flex:1;min-width:180px;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:7px;display:flex;align-items:center;gap:6px;padding:0 10px;height:32px"><span style="color:var(--text3);font-size:11px">🔍</span><input type="text" id="stockSearch" placeholder="Search by name, sector…" oninput="filterStocksTable(this.value)" style="background:none;border:none;outline:none;color:var(--text);font-size:11px;font-family:'DM Sans',sans-serif;width:100%"></div>
+            <div style="display:flex;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:7px;padding:2px">
+              <button class="tf-btn active seg-btn" onclick="setSegment('all',this)">All</button>
+              <button class="tf-btn seg-btn" onclick="setSegment('gainers',this)">Gainers</button>
+              <button class="tf-btn seg-btn" onclick="setSegment('losers',this)">Losers</button>
+              <button class="tf-btn seg-btn" onclick="setSegment('buy',this)">AI Buy</button>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3)" id="stocksCount">20 stocks</span>
+            <button onclick="openFilter()" style="padding:5px 12px;border-radius:7px;border:none;cursor:pointer;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);color:var(--accent);font-size:10px;display:flex;align-items:center;gap:5px">⚙ Filter <span class="f-badge" id="filterBadge2"></span></button>
+          </div>
+          <div class="panel" style="overflow:hidden">
+            <table class="dt"><thead><tr>
+              <th onclick="sortStocksTable('sym')"># SYMBOL ↕</th>
+              <th onclick="sortStocksTable('price')">PRICE ↕</th>
+              <th onclick="sortStocksTable('chgPct')">CHG% ↕</th>
+              <th onclick="sortStocksTable('rsi')">RSI ↕</th>
+              <th onclick="sortStocksTable('conf')">AI CONF ↕</th>
+              <th>SIGNAL</th><th>SECTOR</th><th>TREND</th><th>ACTION</th>
+            </tr></thead><tbody id="allStocksBody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- ════ PORTFOLIO PAGE ════ -->
+        <div class="page" id="page-portfolio">
+          <div class="g4">
+            <div class="s-card"><div class="sc-lbl">INVESTED</div><div class="sc-val" id="pInvested">₹0</div></div>
+            <div class="s-card"><div class="sc-lbl">CURRENT VALUE</div><div class="sc-val" id="pCurrent" style="color:var(--accent)">₹0</div></div>
+            <div class="s-card"><div class="sc-lbl">TOTAL P&amp;L</div><div class="sc-val" id="pPnl">₹0</div><div class="sc-sub" id="pPnlPct">0%</div></div>
+            <div class="s-card"><div class="sc-lbl">WALLET</div><div class="sc-val" id="pBalance" style="color:var(--gold)">₹1,00,000</div></div>
+          </div>
+          <div class="panel">
+            <div class="p-head"><span class="p-title">💼 My Holdings</span><button onclick="goPage('allstocks',document.querySelector('[onclick*=allstocks]'))" style="font-size:10px;color:var(--accent);background:none;border:none;cursor:pointer">+ Add Position</button></div>
+            <table class="dt"><thead><tr><th>STOCK</th><th>QTY</th><th>AVG COST</th><th>CURR PRICE</th><th>INVESTED</th><th>VALUE</th><th>P&amp;L</th><th>ACTION</th></tr></thead><tbody id="portfolioBody"></tbody></table>
+          </div>
+          <div class="chart-box"><div class="chart-tb"><span class="ct">Portfolio Value History</span></div><div class="chart-wrap"><canvas id="portChart"></canvas></div></div>
+        </div>
+
+        <!-- ════ NEWS AI PAGE ════ -->
+        <div class="page" id="page-newsai">
+          <div class="panel">
+            <div class="p-head"><span class="p-title">📰 News AI — Sentiment Analysis</span><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3)">Powered by NeuralAI</span></div>
+            <div class="mood-wrap">
+              <div class="mood-emoji" id="newsMoodEmoji">😊</div>
+              <div style="flex:1">
+                <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800" id="newsMoodName">BULLISH MARKET</div>
+                <div style="font-size:11px;color:var(--text2);margin-top:3px" id="newsMoodDesc">60% positive sentiment across 24 headlines today</div>
+                <div class="mood-seg" style="margin-top:10px"><div class="ms" id="nsBull" style="background:var(--green);flex:6"></div><div class="ms" id="nsNeu" style="background:var(--gold);flex:2"></div><div class="ms" id="nsBear" style="background:var(--red);flex:2"></div></div>
+                <div style="display:flex;gap:10px;margin-top:5px;font-size:9px;font-family:'JetBrains Mono',monospace">
+                  <span style="color:var(--green)">● Bullish <span id="nbullPct">60%</span></span>
+                  <span style="color:var(--gold)">● Neutral <span id="nneuPct">20%</span></span>
+                  <span style="color:var(--red)">● Bearish <span id="nbearPct">20%</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="news-list" id="newsList"></div>
+          </div>
+        </div>
+
+        <!-- ════ AUTO TRADING PAGE ════ -->
+        <div class="page" id="page-autotrading">
+          <div class="panel">
+            <div class="p-head"><span class="p-title">🤖 Auto-Trading Simulation</span><span style="font-size:9px;padding:2px 8px;border-radius:10px;background:rgba(245,166,35,.1);color:var(--gold);border:1px solid rgba(245,166,35,.2);font-family:'JetBrains Mono',monospace">SIMULATION ONLY — NO REAL MONEY</span></div>
+            <div style="padding:13px">
+              <div class="bot-status" id="botStatusBar"><div class="bot-dot off" id="botDot"></div><div class="bot-inf"><h4 id="botStatusTxt">Bot Inactive</h4><p id="botStatusSub">Select a strategy and start simulation</p></div><button class="bot-tog start" id="botTogBtn" onclick="toggleBot()">▶ Start Bot</button></div>
+              <div style="font-size:10px;color:var(--text2);margin-bottom:8px;font-family:'JetBrains Mono',monospace;letter-spacing:1px">SELECT STRATEGY</div>
+              <div class="strat-grid" id="stratGrid"></div>
+              <div style="display:flex;gap:9px;margin-bottom:10px">
+                <div style="flex:1"><div style="font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:4px">SIMULATION CAPITAL</div><select id="botCapital" style="width:100%;padding:7px 10px;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:7px;color:var(--text);font-size:11px;outline:none"><option value="50000">₹50,000</option><option value="100000" selected>₹1,00,000</option><option value="500000">₹5,00,000</option></select></div>
+                <div style="flex:1"><div style="font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:4px">RISK LEVEL</div><select id="botRisk" style="width:100%;padding:7px 10px;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:7px;color:var(--text);font-size:11px;outline:none"><option value="low">Low Risk</option><option value="medium" selected>Medium Risk</option><option value="high">High Risk</option></select></div>
+              </div>
+              <div style="font-size:10px;color:var(--text2);margin-bottom:6px;font-family:'JetBrains Mono',monospace;letter-spacing:1px">BOT LOG</div>
+              <div class="bot-log" id="botLog"><div style="color:var(--text3)">Waiting for bot to start…</div></div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px">
+                <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--border);text-align:center"><div style="font-size:8px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:5px">TRADES</div><div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700" id="bsTrades">0</div></div>
+                <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--border);text-align:center"><div style="font-size:8px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:5px">P&amp;L</div><div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700" id="bsPnl">₹0</div></div>
+                <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--border);text-align:center"><div style="font-size:8px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:5px">WIN RATE</div><div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700" id="bsWin">0%</div></div>
+                <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,.02);border:1px solid var(--border);text-align:center"><div style="font-size:8px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-bottom:5px">STATUS</div><div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text3)" id="bsStatus">IDLE</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ SIMULATION PAGE ════ -->
+        <div class="page" id="page-simulation">
+          <div class="panel">
+            <div class="p-head"><span class="p-title">🧪 "What If" Simulation</span><span style="font-size:9px;color:var(--text3);font-family:'JetBrains Mono',monospace">Simulate investing any amount in any stock</span></div>
+            <div class="sim-form">
+              <div class="sim-fld"><label>STOCK</label><select id="simStock" style="min-width:140px"></select></div>
+              <div class="sim-fld"><label>INVEST AMOUNT (₹)</label><input type="number" id="simAmt" value="10000" min="1000"></div>
+              <div class="sim-fld"><label>PERIOD</label><select id="simDays"><option value="7">7 Days</option><option value="30" selected>30 Days</option><option value="90">90 Days</option><option value="365">1 Year</option></select></div>
+              <button class="sim-run" onclick="runSim()">▶ Run Simulation</button>
+            </div>
+            <div class="sim-res" id="simRes">
+              <div class="sim-cards">
+                <div class="simc"><div class="simc-l">INVESTED</div><div class="simc-v" id="simInvested">₹10,000</div></div>
+                <div class="simc"><div class="simc-l">FINAL VALUE</div><div class="simc-v" id="simFinal" style="color:var(--green)">₹10,850</div></div>
+                <div class="simc"><div class="simc-l">PROFIT/LOSS</div><div class="simc-v up" id="simPnl">+₹850</div></div>
+                <div class="simc"><div class="simc-l">RETURN</div><div class="simc-v up" id="simRet">+8.5%</div></div>
+              </div>
+              <div style="position:relative;height:160px"><canvas id="simChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ PATTERNS PAGE ════ -->
+        <div class="page" id="page-patterns">
+          <div class="panel">
+            <div class="p-head"><span class="p-title">🕯 Candlestick Pattern Detection</span><span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3)">Live Detection</span></div>
+            <div class="pat-grid" id="patGrid"></div>
+          </div>
+        </div>
+
+        <!-- ════ SMART ALERTS PAGE ════ -->
+        <div class="page" id="page-alerts">
+          <div class="panel">
+            <div class="p-head"><span class="p-title">🔔 Smart Alerts — AI Buy/Sell Signals</span><span style="font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 8px;border-radius:10px;background:rgba(255,77,109,.1);color:var(--red);border:1px solid rgba(255,77,109,.2)">LIVE</span></div>
+            <div style="padding:12px" id="alertList"></div>
+          </div>
+        </div>
+
+        <!-- ════ HEALTH SCORE PAGE ════ -->
+        <div class="page" id="page-health">
+          <div class="panel">
+            <div class="p-head"><span class="p-title">💪 Portfolio Health Score (0–100)</span></div>
+            <div style="display:flex;align-items:center;gap:20px;padding:16px;flex-wrap:wrap">
+              <div class="health-ring">
+                <svg width="130" height="130" viewBox="0 0 130 130"><circle class="track" cx="65" cy="65" r="52"/><circle class="prog" id="healthProgFull" cx="65" cy="65" r="52" stroke="var(--green)" stroke-dasharray="326.7" stroke-dashoffset="100"/></svg>
+                <div class="h-center"><div class="h-num" id="healthNumFull">68</div><div class="h-lbl" id="healthGrade">GOOD</div></div>
+              </div>
+              <div style="flex:1">
+                <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:6px" id="healthTitle2">Your Portfolio is Healthy</div>
+                <div style="font-size:11px;color:var(--text2);line-height:1.6" id="healthAdvice">Consider diversifying across more sectors for better risk management.</div>
+              </div>
+            </div>
+            <div class="g2" style="padding:0 14px 14px" id="healthCats"></div>
+          </div>
+        </div>
+
+        <!-- ════ ADMIN PAGE ════ -->
+        <div class="page" id="page-admin">
+          <div class="adm-grid">
+            <div class="adm-c"><div class="adm-ico">👥</div><div class="adm-val" id="admUsers">247</div><div class="adm-lbl">Total Users</div></div>
+            <div class="adm-c"><div class="adm-ico">📈</div><div class="adm-val" id="admTrades" style="color:var(--green)">1,842</div><div class="adm-lbl">Trades Today</div></div>
+            <div class="adm-c"><div class="adm-ico">💰</div><div class="adm-val" style="color:var(--gold)">₹2.4Cr</div><div class="adm-lbl">Simulated Volume</div></div>
+            <div class="adm-c"><div class="adm-ico">🤖</div><div class="adm-val" style="color:var(--accent)">18</div><div class="adm-lbl">Active Bots</div></div>
+          </div>
+          <div class="panel"><div class="p-head"><span class="p-title">📊 Activity (Last 7 Days)</span></div><div style="padding:14px"><div class="bar-spark" id="admSpark"></div></div></div>
+          <div class="panel">
+            <div class="p-head"><span class="p-title">👥 Registered Users</span></div>
+            <table class="adm-dt"><thead><tr><th>USER</th><th>EMAIL</th><th>JOINED</th><th>TRADES</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="admBody"></tbody></table>
+          </div>
+        </div>
+
+      </div><!-- /page-area -->
+
+      <!-- FOOTER -->
+      <div class="footer">
+        <div class="ft-logo">⬡ Neural<span>Trade</span> <span style="color:var(--gold)">PRO</span></div>
+        <div class="ft-links">
+          <a href="#" onclick="showToast('About page coming soon','info');return false">About</a>
+          <a href="#" onclick="showToast('Terms of Service','info');return false">Terms</a>
+          <a href="#" onclick="showToast('Privacy Policy','info');return false">Privacy</a>
+          <a href="#" onclick="showToast('Help Center','info');return false">Help</a>
+          <a href="#" onclick="showToast('Contact: hello@neuraltrade.in','info');return false">Contact</a>
+        </div>
+        <div class="ft-disc">Simulation &amp; educational purposes only. Not financial advice. NSE/BSE data simulated.</div>
+        <div class="ft-right"><div class="ft-live"></div>Markets Live · v3.1 · © 2025 NeuralTrade</div>
+      </div>
+    </div><!-- /main-wrap -->
+  </div><!-- /app-body -->
+</div><!-- /appPage -->
+
+<!-- ═══ NOTIFICATION PANEL ═══ -->
+<div class="notif-panel" id="notifPanel">
+  <div class="np-head"><span class="np-title">🔔 Notifications</span><span class="np-clear" onclick="clearNotifs()">Clear all</span></div>
+  <div class="np-body" id="notifBody"></div>
+</div>
+
+<!-- ═══ FILTER DRAWER ═══ -->
+<div class="filter-overlay" id="filterOverlay" onclick="closeFilter()"></div>
+<div class="filter-drawer" id="filterDrawer">
+  <div class="fd-header"><div class="fd-title">⚙ Stock Screener</div><div class="fd-count" id="fdCount">0 active</div><button class="fd-close" onclick="closeFilter()">✕</button></div>
+  <div class="fd-body">
+    <div><div class="fd-sec-lbl">SORT BY</div><select class="fd-select" id="fSortBy"><option value="">Default</option><option value="price_asc">Price: Low→High</option><option value="price_desc">Price: High→Low</option><option value="chg_desc">Best Gainers</option><option value="chg_asc">Biggest Losers</option><option value="rsi_asc">RSI: Oversold</option><option value="conf_desc">AI Confidence: High</option></select></div>
+    <div><div class="fd-sec-lbl">SECTOR</div><div class="pill-group"><div class="fpill" data-group="sector" data-val="IT" onclick="togglePill(this)">💻 IT</div><div class="fpill" data-group="sector" data-val="BANKING" onclick="togglePill(this)">🏦 Banking</div><div class="fpill" data-group="sector" data-val="ENERGY" onclick="togglePill(this)">⚡ Energy</div><div class="fpill" data-group="sector" data-val="PHARMA" onclick="togglePill(this)">💊 Pharma</div><div class="fpill" data-group="sector" data-val="AUTO" onclick="togglePill(this)">🚗 Auto</div><div class="fpill" data-group="sector" data-val="FMCG" onclick="togglePill(this)">🛒 FMCG</div><div class="fpill" data-group="sector" data-val="METALS" onclick="togglePill(this)">⚙ Metals</div><div class="fpill" data-group="sector" data-val="CONGLOMERATE" onclick="togglePill(this)">🌐 Conglomerate</div></div></div>
+    <div><div class="fd-sec-lbl">AI SIGNAL</div><div class="pill-group"><div class="fpill buy-pill" data-group="signal" data-val="STRONG BUY" onclick="togglePill(this)">⬆ Strong Buy</div><div class="fpill buy-pill" data-group="signal" data-val="BUY" onclick="togglePill(this)">↑ Buy</div><div class="fpill hold-pill" data-group="signal" data-val="HOLD" onclick="togglePill(this)">→ Hold</div><div class="fpill sell-pill" data-group="signal" data-val="SELL" onclick="togglePill(this)">↓ Sell</div></div></div>
+    <div><div class="fd-sec-lbl">PRICE RANGE (₹)</div><div class="range-labels"><span class="range-label">Min</span><span class="range-val" id="priceRangeLabel">₹0 — ₹15,000</span><span class="range-label">Max</span></div><div class="dual-range"><div class="range-track"><div class="range-fill" id="priceFill"></div></div><input type="range" id="priceMin" min="0" max="15000" value="0" step="100" oninput="updateRange('price')"><input type="range" id="priceMax" min="0" max="15000" value="15000" step="100" oninput="updateRange('price')"></div></div>
+    <div><div class="fd-sec-lbl">RSI RANGE</div><div class="range-labels"><span class="range-label">Oversold</span><span class="range-val" id="rsiRangeLabel">0 — 100</span><span class="range-label">Overbought</span></div><div class="dual-range"><div class="range-track"><div class="range-fill" id="rsiFill"></div></div><input type="range" id="rsiMin" min="0" max="100" value="0" step="1" oninput="updateRange('rsi')"><input type="range" id="rsiMax" min="0" max="100" value="100" step="1" oninput="updateRange('rsi')"></div></div>
+    <div><div class="fd-sec-lbl">MIN AI CONFIDENCE</div><div class="range-labels"><span class="range-label">Any</span><span class="range-val" id="confLabel">≥ 0%</span><span class="range-label">High</span></div><div class="dual-range"><div class="range-track"><div class="range-fill" id="confFill" style="left:0;right:0;width:0%"></div></div><input type="range" id="confMin" min="0" max="100" value="0" step="5" oninput="updateConfRange()"></div></div>
+    <div><div class="fd-sec-lbl">% CHANGE</div><div class="pill-group"><div class="fpill" data-group="chgFilter" data-val="gainers" onclick="togglePill(this)">📈 Gainers</div><div class="fpill" data-group="chgFilter" data-val="losers" onclick="togglePill(this)">📉 Losers</div><div class="fpill" data-group="chgFilter" data-val="big_move" onclick="togglePill(this)">⚡ Big movers ±3%</div></div></div>
+    <div><div class="fd-sec-lbl">SPECIAL</div><div style="display:flex;flex-direction:column;gap:8px">
+      <div class="switch-row"><span class="switch-label">📊 52-Week High Breakout</span><label class="fswitch"><input type="checkbox" id="sw52High"><span class="fswitch-slider"></span></label></div>
+      <div class="switch-row"><span class="switch-label">⚡ High Volume (2× avg)</span><label class="fswitch"><input type="checkbox" id="swHighVol"><span class="fswitch-slider"></span></label></div>
+      <div class="switch-row"><span class="switch-label">🤖 AI Confidence &gt; 70%</span><label class="fswitch"><input type="checkbox" id="swHighConf"><span class="fswitch-slider"></span></label></div>
+      <div class="switch-row"><span class="switch-label">💰 Dividend Paying</span><label class="fswitch"><input type="checkbox" id="swDividend"><span class="fswitch-slider"></span></label></div>
+    </div></div>
+  </div>
+  <div class="fd-footer"><button class="fd-reset-btn" onclick="resetFilters()">↺ Reset</button><button class="fd-apply-btn" onclick="applyFilters()">Apply Filters →</button></div>
+</div>
+
+<!-- ═══ BUY / SELL MODAL ═══ -->
+<div class="modal-ov" id="buyModal" onclick="closeBuyModalOutside(event)">
+  <div class="bm-wrap">
+    <div id="buyFormWrap">
+      <div class="bm-h">
+        <div class="bm-s"><h3 id="bmSym">RELIANCE</h3><p id="bmName">Reliance Industries</p></div>
+        <div class="bm-p"><div class="bm-pp" id="bmPrice">₹2,847</div><div class="bm-pc up" id="bmChg">+1.51%</div></div>
+        <button class="bm-cl" onclick="closeBuyModal()">✕</button>
+      </div>
+      <div class="bm-b">
+        <div class="bm-tabs"><button class="bmt buy-t active" id="bmBuyTab" onclick="setBmType('buy')">⬆ BUY</button><button class="bmt sell-t" id="bmSellTab" onclick="setBmType('sell')">⬇ SELL</button></div>
+        <div class="ot-row"><button class="ot-btn active" onclick="setOrderType(this,'market')">Market</button><button class="ot-btn" onclick="setOrderType(this,'limit')">Limit</button><button class="ot-btn" onclick="setOrderType(this,'stoploss')">Stop Loss</button></div>
+        <div class="bm-fld" id="limitPriceField" style="display:none"><label>Limit Price (₹)</label><input type="number" class="bm-inp" id="bmLimitPrice" oninput="updateOrderSummary()"></div>
+        <div class="bm-fld"><label>Quantity</label><div class="qty-row"><button class="qty-b" onclick="changeQty(-1)">−</button><input type="number" class="bm-inp" id="bmQty" value="1" min="1" oninput="updateOrderSummary()"><button class="qty-b" onclick="changeQty(1)">+</button></div></div>
+        <div class="bm-sum">
+          <div class="bms-r"><span class="bms-k">Stock Price</span><span class="bms-v" id="sumPrice">₹2,847</span></div>
+          <div class="bms-r"><span class="bms-k">Quantity</span><span class="bms-v" id="sumQty">1</span></div>
+          <div class="bms-r"><span class="bms-k">Brokerage (0.1%)</span><span class="bms-v" id="sumBrokerage">₹2.85</span></div>
+          <div class="bms-r"><span class="bms-k">STT</span><span class="bms-v" id="sumStt">₹2.85</span></div>
+          <div class="bms-r"><span class="bms-k" style="font-weight:600;color:var(--text)">TOTAL</span><span class="bms-v tot" id="sumTotal">₹2,853</span></div>
+          <div class="bms-r"><span class="bms-k" style="color:var(--gold)">Wallet</span><span class="bms-v" id="sumBalance" style="color:var(--gold)">₹1,00,000</span></div>
+        </div>
+        <div class="bm-err" id="bmErr"><span>⚠</span><span id="bmErrMsg"></span></div>
+        <button class="bm-go buyg" id="bmConfirmBtn" onclick="confirmOrder()"><div class="spin" id="bmSpin"></div><span id="bmConfirmTxt">⬆ Place BUY Order</span></button>
+        <p style="font-size:8px;color:var(--text3);text-align:center;margin-top:9px">Simulation only. No real money involved.</p>
+      </div>
+    </div>
+    <div class="ord-suc" id="orderSuccess">
+      <div class="suc-i b" id="successIcon">✓</div>
+      <div class="suc-t" id="successTitle">Order Placed!</div>
+      <div class="suc-d" id="successDetail"></div>
+      <button class="suc-cl" onclick="closeBuyModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══ OUR SCRIPTS (data first, then app logic) ═══ -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
